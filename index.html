@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top Global Cuisines: Italy, Japan, France</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f7f7;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        /* Custom scrollbar for better aesthetics */
+        .content-area::-webkit-scrollbar {
+            width: 6px;
+        }
+        .content-area::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        .content-area::-webkit-scrollbar-track {
+            background: transparent;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="app" class="w-full max-w-4xl p-4 sm:p-8 bg-white shadow-2xl rounded-3xl overflow-hidden transform transition duration-500 hover:shadow-3xl">
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-extrabold text-gray-800 mb-2">Global Food Hall of Fame</h1>
+            <p class="text-xl text-gray-500">The Top Dishes from the World's 3 Best Cuisines</p>
+        </header>
+
+        <!-- Tab Navigation -->
+        <div class="flex justify-center p-2 mb-8 bg-gray-100 rounded-xl shadow-inner">
+            <button data-country="Italy" class="tab-button flex-1 py-3 px-2 mx-1 text-lg font-semibold rounded-lg transition-all duration-300 transform hover:scale-[1.03] active:scale-[0.98]">
+                🇮🇹 Italy
+            </button>
+            <button data-country="Japan" class="tab-button flex-1 py-3 px-2 mx-1 text-lg font-semibold rounded-lg transition-all duration-300 transform hover:scale-[1.03] active:scale-[0.98]">
+                🇯🇵 Japan
+            </button>
+            <button data-country="France" class="tab-button flex-1 py-3 px-2 mx-1 text-lg font-semibold rounded-lg transition-all duration-300 transform hover:scale-[1.03] active:scale-[0.98]">
+                🇫🇷 France
+            </button>
+        </div>
+
+        <!-- Content Display Area -->
+        <div id="content-area" class="content-area p-6 bg-white rounded-2xl border border-gray-200 min-h-[300px] shadow-lg">
+            <!-- Content will be injected here by JavaScript -->
+            <div class="text-center p-12 text-gray-400">
+                <p class="text-2xl font-bold mb-4">Select a Country Above to Begin Your Culinary Journey!</p>
+                <p>Taste the world's most famous flavors.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data structure for the top 3 countries and their foods
+        const foodData = {
+            Italy: {
+                color: 'bg-green-600 hover:bg-green-700 text-white',
+                description: "Italian cuisine is beloved worldwide for its simplicity, use of fresh, high-quality ingredients, and profound regional diversity.",
+                dishes: [
+                    { name: "Pizza Napoletana", icon: "🍕", details: "The original Neapolitan pizza, simple and perfect, usually featuring San Marzano tomato, mozzarella, basil, and olive oil." },
+                    { name: "Lasagna", icon: "🍝", details: "Layers of pasta sheets, rich ragù (meat sauce), béchamel, and Parmesan cheese, baked to perfection. A true comfort food." },
+                    { name: "Tiramisu", icon: "🍮", details: "A classic dessert made of ladyfingers dipped in coffee, layered with a whipped mixture of eggs, sugar, and mascarpone cheese." }
+                ]
+            },
+            Japan: {
+                color: 'bg-red-600 hover:bg-red-700 text-white',
+                description: "Japanese cuisine is renowned for its emphasis on fresh, seasonal ingredients, meticulous preparation, and beautiful presentation, embodying 'Washoku'.",
+                dishes: [
+                    { name: "Sushi & Sashimi", icon: "🍣", details: "Fresh raw fish, served over vinegared rice (sushi) or sliced on its own (sashimi). An art form of precision and balance." },
+                    { name: "Ramen", icon: "🍜", details: "A flavorful noodle soup dish, with Chinese-style wheat noodles served in a meat or fish-based broth, often flavored with soy sauce or miso." },
+                    { name: "Tempura", icon: "🍤", details: "Seafood or vegetables lightly battered and deep-fried until perfectly crisp and delicate, showcasing ingredients in their purest form." }
+                ]
+            },
+            France: {
+                color: 'bg-blue-600 hover:bg-blue-700 text-white',
+                description: "French gastronomy is the benchmark for fine dining, known for its elegant techniques, rich sauces, and world-class pastries and wines.",
+                dishes: [
+                    { name: "Coq au Vin", icon: "🍗", details: "Chicken braised with wine (usually Burgundy), mushrooms, lardons (bacon), and often garlic. A hearty, rustic classic." },
+                    { name: "Croissant", icon: "🥐", details: "A buttery, flaky, crescent-shaped Viennoiserie pastry, achieved through layers of yeast-leavened dough and butter." },
+                    { name: "Crème Brûlée", icon: "🥚", details: "A rich custard base (usually vanilla) topped with a layer of hardened caramelized sugar, offering a satisfying crack." }
+                ]
+            }
+        };
+
+        const contentArea = document.getElementById('content-area');
+        const tabButtons = document.querySelectorAll('.tab-button');
+
+        // Function to render the content for the selected country
+        function renderContent(country) {
+            const data = foodData[country];
+            if (!data) return;
+
+            // Update the content area with a smooth transition
+            contentArea.classList.add('opacity-0', 'scale-95');
+
+            setTimeout(() => {
+                let htmlContent = `
+                    <h2 class="text-3xl font-bold text-gray-800 mb-4">${country} Cuisine</h2>
+                    <p class="text-lg text-gray-600 mb-8 p-3 bg-gray-50 rounded-lg border-l-4 border-current">
+                        ${data.description}
+                    </p>
+                    <div class="space-y-6">
+                        ${data.dishes.map(dish => `
+                            <div class="flex items-start p-4 bg-white rounded-xl shadow-md border-b-4 border-current transition duration-300 hover:shadow-xl">
+                                <span class="text-3xl mr-4 p-2 bg-gray-100 rounded-full">${dish.icon}</span>
+                                <div>
+                                    <h3 class="text-xl font-bold text-gray-800">${dish.name}</h3>
+                                    <p class="text-gray-500 mt-1">${dish.details}</p>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+
+                // Update content and fade back in
+                contentArea.innerHTML = htmlContent;
+                contentArea.classList.remove('opacity-0', 'scale-95');
+
+                // Apply color to the content container's border based on the country
+                const colorClass = data.color.split(' ')[0].replace('bg-', 'border-'); // e.g., border-green-600
+                contentArea.classList.remove(...Array.from(contentArea.classList).filter(c => c.startsWith('border-')));
+                contentArea.classList.add(colorClass);
+
+                // Apply color to the dish cards
+                document.querySelectorAll('#content-area .border-b-4').forEach(card => {
+                    card.classList.remove(...Array.from(card.classList).filter(c => c.startsWith('border-')));
+                    card.classList.add(colorClass);
+                });
+                document.querySelector('#content-area .border-l-4').classList.add(colorClass);
+
+
+            }, 300); // Wait for the fade out/scale down transition
+        }
+
+        // Function to handle tab selection
+        function handleTabClick(event) {
+            const selectedButton = event.currentTarget;
+            const country = selectedButton.dataset.country;
+
+            // Reset all buttons and apply active style to the selected one
+            tabButtons.forEach(button => {
+                button.classList.remove('bg-gray-800', 'text-white', 'shadow-lg');
+                const btnCountry = button.dataset.country;
+                button.classList.add(foodData[btnCountry].color.split(' ')[0]);
+                button.classList.remove(foodData[btnCountry].color.split(' ')[0]);
+
+                // Reset the button styles to default (text-gray-700)
+                button.classList.remove('text-white');
+                button.classList.add('text-gray-700');
+                
+            });
+            
+            // Apply active style
+            const activeColorClass = foodData[country].color.split(' ')[0];
+            selectedButton.classList.remove('text-gray-700');
+            selectedButton.classList.add(activeColorClass, 'text-white', 'shadow-lg');
+
+            renderContent(country);
+        }
+
+        // Attach event listeners to buttons
+        tabButtons.forEach(button => {
+            button.addEventListener('click', handleTabClick);
+        });
+
+        // Initialize the app by selecting the first country (Italy)
+        window.onload = () => {
+            const initialCountry = 'Italy';
+            document.querySelector(`[data-country="${initialCountry}"]`).click();
+        };
+
+    </script>
+</body>
+</html>
