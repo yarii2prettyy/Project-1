@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Top Global Cuisines: Italy, Japan, France</title>
-    <!-- Load Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #f7f7f7;
+            /* 1. Changed Page Background from #f7f7f7 to #f0f0f0 (A slightly lighter gray) */
+            background-color: #f0f0f0; 
             min-height: 100vh;
             display: flex;
             justify-content: center;
@@ -31,13 +31,12 @@
 </head>
 <body>
 
-    <div id="app" class="w-full max-w-4xl p-4 sm:p-8 bg-white shadow-2xl rounded-3xl overflow-hidden transform transition duration-500 hover:shadow-3xl">
+    <div id="app" class="w-full max-w-4xl p-4 sm:p-8 bg-gray-50 shadow-2xl rounded-3xl overflow-hidden transform transition duration-500 hover:shadow-3xl">
         <header class="text-center mb-8">
             <h1 class="text-4xl font-extrabold text-gray-800 mb-2">Global Food Hall of Fame</h1>
             <p class="text-xl text-gray-500">The Top Dishes from the World's 3 Best Cuisines</p>
         </header>
 
-        <!-- Tab Navigation -->
         <div class="flex justify-center p-2 mb-8 bg-gray-100 rounded-xl shadow-inner">
             <button data-country="Italy" class="tab-button flex-1 py-3 px-2 mx-1 text-lg font-semibold rounded-lg transition-all duration-300 transform hover:scale-[1.03] active:scale-[0.98]">
                 🇮🇹 Italy
@@ -50,9 +49,7 @@
             </button>
         </div>
 
-        <!-- Content Display Area -->
         <div id="content-area" class="content-area p-6 bg-white rounded-2xl border border-gray-200 min-h-[300px] shadow-lg">
-            <!-- Content will be injected here by JavaScript -->
             <div class="text-center p-12 text-gray-400">
                 <p class="text-2xl font-bold mb-4">Select a Country Above to Begin Your Culinary Journey!</p>
                 <p>Taste the world's most famous flavors.</p>
